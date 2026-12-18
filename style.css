@@ -5,7 +5,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#fbfdff;color:#102945;font:16px/1.65 var(--type)}
 nav,section{width:min(1120px,88%);margin:auto}
 header{border-bottom:1px solid #dae8f6}
-nav,.links,.actions,.outline,.primary,.label,h2{display:flex;align-items:center}
+nav,.links,.actions,.outline,.primary,h2{display:flex;align-items:center}
 nav{height:76px;justify-content:space-between}
 .links{gap:4px;padding:4px;border-radius:32px;border:1px solid #dce9f5;background:#f2f7fc}
 a{color:#284766;text-decoration:none;font-size:15px;font-weight:550;transition:.2s}
@@ -23,8 +23,7 @@ svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke
     linear-gradient(164deg,#fff 7%,#ebf6ff 55%,#fbfdff 92%);
 }
 .hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:clamp(48px,5vw,84px) 0}
-.label,small{font:600 13px/1.6 var(--type);letter-spacing:1.7px;text-transform:uppercase;color:#155f9f;gap:13px}
-i{width:9px;height:9px;background:#6fcaff;box-shadow:0 0 13px #338cff;border-radius:50%}
+small{font:600 13px/1.6 var(--type);letter-spacing:1.7px;text-transform:uppercase;color:#155f9f;gap:13px}
 h1,h2,h3,h4{margin:0;line-height:1.18;font-weight:700;letter-spacing:-.035em}
 h1{font-size:clamp(48px,7vw,90px);margin:16px 0;font-weight:750;letter-spacing:-.055em}
 h1 span{background:linear-gradient(115deg,#1982ce,#2058c4);background-clip:text;color:transparent}
@@ -61,7 +60,7 @@ nav{flex-wrap:wrap;height:auto;padding:16px 0;gap:18px}
 .links{order:3;width:100%;justify-content:space-between;gap:4px}
 .links a,#contact a{font-size:13px}
 .hero{grid-template-columns:100%;padding:28px 0 42px;text-align:center;gap:22px}
-.label,.actions{justify-content:center}
+.actions{justify-content:center}
 .intro p{width:100%;margin:auto}
 h1{font-size:12vw}
 .actions{gap:16px}
@@ -456,7 +455,6 @@ header.scrolled{box-shadow:0 5px 24px #0d3a680d}
   .nav-actions{gap:5px}
   .outline{padding:8px 12px;font-size:14px}
   .intro p{max-width:560px;font-size:16px}
-  .label{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){
   .links.ready::before{transition:transform .32s ease,width .32s ease}
@@ -488,3 +486,17 @@ header.scrolled{box-shadow:0 5px 24px #0d3a680d}
 #awards{padding-top:24px}
 #contact h2{margin-bottom:20px}
 #contact>a:last-child{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#ffffffa6;border-radius:24px}
+.school-name{color:#153959;font-weight:650;white-space:nowrap}
+.school-name .block-o{display:inline-block;width:.86em;height:1.13em;vertical-align:-.19em;margin-right:.3em}
+
+.jpmc{display:flex;align-items:center;gap:7px;margin-bottom:5px;color:inherit}
+.jpmc::before{content:"";flex:none;width:21px;height:21px;background:white center/contain no-repeat;border-radius:5px}
+.project-meta .jpmc{font-size:14px;font-weight:700;color:#112c49}
+.competitions .jpmc::before{width:25px;height:25px}
+#project-clep .project-meta small{min-width:0}
+
+.intro::before{content:"";display:block;width:52px;height:4px;border-radius:2px;background:#2876de}
+@media(max-width:800px){
+  .intro::before{width:40px;margin:auto}
+  .intro h1{margin-top:12px}
+}
