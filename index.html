@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try {
+  if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch {}
+</script>
 <title>Nithin Seelan's Portfolio</title>
 <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=ns-hex">
 <meta name="description" content="Software engineer and Ohio State graduate student working on cloud infrastructure, developer tools and AI applications. Explore Nithin Seelan’s experience and projects.">
-<link rel="stylesheet" href="style.css?v=accent">
+<link rel="stylesheet" href="style.css?v=nav4">
 <link rel="stylesheet" href="profile.css?v=portrait-20261219">
 </head>
 <body id="top">
@@ -17,8 +22,9 @@
 </svg></a>
 <div class="links" id="sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#awards">Awards</a></div>
 <div class="nav-actions">
-<button id="find" aria-label="Search portfolio" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k" title="Search portfolio (⌘K or Ctrl+K)">
-<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 </button>
 <a class="outline" href="#contact">Get in touch ↗</a>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
@@ -52,7 +58,7 @@
 </div>
 </section></div>
 <section id="experience"><h2><span aria-hidden="true">01 /</span>Experience</h2>
-<article>
+<article id="role-oracle">
 <div><h3 class="brand"><span aria-hidden="true" class="oracle"></span>Oracle</h3>
 <div>May 2026 – Aug 2026<br>Santa Clara, California</div>
 <div class="album" role="group" aria-label="Oracle internship photos">
@@ -75,7 +81,7 @@
 </ul>
 </div>
 </article>
-<article>
+<article id="role-greif">
 <div><h3 class="brand"><span aria-hidden="true" class="greif"></span>Greif</h3>
 <div>May 2025 – Aug 2025<br>Delaware, Ohio</div>
 <div class="album" role="group" aria-label="Greif internship photos">
@@ -100,7 +106,7 @@
 </ul>
 </div>
 </article>
-<article>
+<article id="role-fee">
 <div><h3 class="brand"><span aria-hidden="true" class="fee"></span>Fee Dodger</h3>
 <div>Mar 2024 – Dec 2024<br>Columbus, Ohio</div>
 </div>
@@ -116,12 +122,6 @@
 <div class="project-band">
 <section id="projects"><h2><span aria-hidden="true">02 /</span>Projects</h2>
 <div class="cards">
-<article>
-<div class="banner preview medos" role="img" aria-label="MedOS landing page with a preview of the health dashboard"></div>
-<div class="project-meta"><small>Claude Hacks · Apr 2026</small>
-<a class="repo" href="https://github.com/nithinseelan/MedOS" aria-label="View MedOS on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" class="solid"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.08c-3.06.67-3.7-1.3-3.7-1.3-.5-1.26-1.22-1.6-1.22-1.6-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92a4.25 4.25 0 0 1 1.13 2.96c0 4.23-2.57 5.16-5.02 5.44.4.34.75 1.01.75 2.04v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg>GitHub ↗</a></div>
-<h3>MedOS</h3>
-<div class="stack">Next.js · FastAPI · Claude Vision</div><p>A dashboard that pulls test results from medical documents, flags unusual values and checks Google Calendar for appointment conflicts.</p><details><summary>How it works</summary><p>FastAPI runs document analysis in the background using Claude Vision. A conversational assistant uses Google OAuth to access the patient’s schedule.</p></details></article>
 <article id="project-clep">
 <div class="banner preview clep" role="img" aria-label="Modern States CLEP credit search homepage"></div>
 <div class="project-meta"><small><span class="jpmc">JPMorganChase</span>1st place · Code for Good · Nov 2025</small>
@@ -151,6 +151,12 @@
 <li>Teachers organize sessions by class and use a dashboard to track progress toward personal goals.</li>
 </ul><a href="https://www.linkedin.com/posts/shukanth-jojodae_hackohio-hackathon-ai-activity-7388675829196574721-SUjO">Read the team’s LinkedIn post ↗</a></details>
 </article>
+<article id="project-medos">
+<div class="banner preview medos" role="img" aria-label="MedOS landing page with a preview of the health dashboard"></div>
+<div class="project-meta"><small>Claude Hacks · Apr 2026</small>
+<a class="repo" href="https://github.com/nithinseelan/MedOS" aria-label="View MedOS on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" class="solid"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.08c-3.06.67-3.7-1.3-3.7-1.3-.5-1.26-1.22-1.6-1.22-1.6-1-.69.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92a4.25 4.25 0 0 1 1.13 2.96c0 4.23-2.57 5.16-5.02 5.44.4.34.75 1.01.75 2.04v3.03c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg>GitHub ↗</a></div>
+<h3>MedOS</h3>
+<div class="stack">Next.js · FastAPI · Claude Vision</div><p>A dashboard that pulls test results from medical documents, flags unusual values and checks Google Calendar for appointment conflicts.</p><details><summary>How it works</summary><p>FastAPI runs document analysis in the background using Claude Vision. A conversational assistant uses Google OAuth to access the patient’s schedule.</p></details></article>
 <article id="project-pathplanner">
 <div class="banner preview pathplanner" role="img" aria-label="Course planning homepage for high school students"></div>
 <div class="project-meta"><small>Academic planning</small>
@@ -192,7 +198,7 @@
 <li>I learned to model parts in Onshape, laser-cut and 3D-print components, and wire and solder electronics.</li>
 </ul></details>
 </article>
-<article>
+<article id="project-jetpack">
 <div class="banner preview jetpack" role="img" aria-label="Jetpack Joyride gameplay with coins and incoming missiles"></div>
 <small>Game development · Aug – Dec 2023</small>
 <h3>Microcontroller-Based Jetpack Joyride Game for Social Skill Development</h3>
@@ -303,7 +309,7 @@
 </div>
 </section>
 <div class="footer"><section id="contact">
-<h2><span aria-hidden="true">05 /</span>Get in touch</h2>
+<h2>Let’s connect<span aria-hidden="true">.</span></h2>
 <p>Have a software engineering role in mind or a question about one of my projects? Email me or connect with me on LinkedIn.</p>
 <div class="channels">
 <div class="email-row">
@@ -314,14 +320,9 @@
 <a href="https://www.linkedin.com/in/nithin-seelan/"><strong>LinkedIn ↗</strong>in/nithin-seelan</a>
 <a href="https://github.com/nithinseelan"><strong>GitHub ↗</strong>github.com/nithinseelan</a>
 </div>
-<a href="#top">Back to top ↑</a></section></div>
+</section></div>
+<a href="#top" class="to-top" aria-label="Back to top" title="Back to top" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M4 12l8-8 8 8"/></svg></a>
 </main>
-<dialog id="finder" aria-label="Search portfolio">
-<div class="search-top">
-<input type="search" aria-label="Search roles, projects and skills" placeholder="Search roles, projects, skills…" autofocus>
-<button type="button" aria-label="Close search">×</button>
-</div>
-<div class="results"></div>
-<footer>↑ ↓ Navigate · Enter Open · Esc Close</footer>
-</dialog>
-<script src="portfolio.js"></script></body></html>
+<div class="notice" role="status"></div>
+<script src="portfolio.js?v=nav4"></script></body></html>

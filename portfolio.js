@@ -21,6 +21,7 @@ if ('IntersectionObserver' in window) {
 
 const portrait = document.querySelector('.portrait');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const orbit = document.querySelector('.orbit');
 let awayFromTop = scrollY > 80;
 window.addEventListener('scroll', () => {
   if (scrollY > 80) awayFromTop = true;
@@ -47,7 +48,6 @@ function animatePortrait() {
 const header = document.querySelector('header');
 const menu = document.querySelector('#menu');
 const links = document.querySelector('.links');
-const orbit = document.querySelector('.orbit');
 const mobile = matchMedia('(max-width: 800px)');
 header.classList.add('enhanced');
 function toggleMenu(open) {
@@ -75,10 +75,28 @@ mobile.addEventListener('change', () => toggleMenu(false));
 
 const navigation = [...document.querySelectorAll('nav a[href^="#"]:not(.logo)')];
 const targets = navigation.map(link => document.querySelector(link.hash));
+// Keep the destination selected while native smooth scrolling crosses other sections.
+let destination = null;
+let settleTimer;
+function trackNavigation() {
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    destination = null;
+    markCurrentSection();
+  }, 150);
+}
+header.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  destination = link.classList.contains('logo') ? 0 : navigation.indexOf(link);
+  markCurrentSection();
+});
 function markCurrentSection() {
+  if (destination !== null) trackNavigation();
   const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const active = atEnd ? targets.length - 1 :
-    targets.findLastIndex(section => section.getBoundingClientRect().top <= 140);
+  const active = destination ?? (atEnd ? targets.length - 1 :
+    targets.findLastIndex(section => section.getBoundingClientRect().top <= 140));
   header.classList.toggle('scrolled', scrollY > 8);
   if (!reducedMotion.matches && scrollY < 1000) {
     orbit.style.setProperty('--turn', Math.max(0, scrollY) * 0.09 + 'deg');
@@ -138,72 +156,6 @@ document.querySelectorAll('.album').forEach(album => {
   show(0);
 });
 
-const finder = document.querySelector('#finder');
-const query = finder.querySelector('input');
-const results = finder.querySelector('.results');
-const entries = navigation.map((link, i) => ({
-  label: link.textContent.replace(' ↗', ''), group: 'Section', target: targets[i]
-}));
-function addEntries(selector, group, heading) {
-  document.querySelectorAll(selector).forEach(target => {
-    entries.push({ label: target.querySelector(heading).textContent, group, target });
-  });
-}
-addEntries('#experience article', 'Experience', 'h3');
-addEntries('.cards article', 'Project', 'h3');
-addEntries('.leadership', 'Leadership', 'h4');
-addEntries('#awards article', 'Award', 'h3');
-document.querySelectorAll('.tools').forEach(target => {
-  entries.push({label: target.previousElementSibling.textContent, group: 'Skills', target});
-});
-
-function renderMatches() {
-  const term = query.value.trim().toLowerCase();
-  const matches = entries.filter(({label, target, group}) =>
-    label.toLowerCase().includes(term) ||
-    (group !== 'Section' && target.textContent.toLowerCase().includes(term))
-  );
-  results.replaceChildren();
-  if (!matches.length) results.textContent = 'No matches. Try Python, Oracle or GuruAI.';
-  for (const {label, group, target} of matches) {
-    const row = document.createElement('button');
-    const category = document.createElement('span');
-    category.textContent = group;
-    row.append(label, category);
-    row.onclick = () => {
-      finder.close();
-      target.tabIndex = -1;
-      target.focus({preventScroll: true});
-      target.scrollIntoView({block: group === 'Section' ? 'start' : 'center'});
-    };
-    results.append(row);
-  }
-  results.scrollTop = 0;
-}
-function openFinder() {
-  query.value = '';
-  renderMatches();
-  finder.showModal();
-  query.focus();
-}
-document.querySelector('#find').onclick = openFinder;
-finder.querySelector('button').onclick = () => finder.close();
-query.oninput = renderMatches;
-document.addEventListener('keydown', event => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault();
-    if (!finder.open) openFinder();
-  }
-});
-finder.addEventListener('keydown', event => {
-  if (event.key === 'Enter' && event.target === query) results.firstElementChild?.click();
-  if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
-  event.preventDefault();
-  const rows = [query, ...results.children];
-  const step = event.key === 'ArrowDown' ? 1 : -1;
-  rows[(rows.indexOf(document.activeElement) + step + rows.length) % rows.length].focus();
-});
-
 const copyStatus = document.querySelector('#copy-status');
 let clearStatus;
 document.querySelector('#copy-email').onclick = async () => {
@@ -217,3 +169,83 @@ document.querySelector('#copy-email').onclick = async () => {
   clearTimeout(clearStatus);
   clearStatus = setTimeout(() => { copyStatus.textContent = ''; }, 2200);
 };
+
+const themeButton = document.querySelector('#theme');
+const root = document.documentElement;
+themeButton.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+themeButton.onclick = () => {
+  const dark = root.dataset.theme !== 'dark';
+  const theme = dark ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  if (!reducedMotion.matches) {
+    document.body.animate([{ opacity: .86 }, { opacity: 1 }], { duration: 200 });
+  }
+  themeButton.setAttribute('aria-pressed', dark);
+  try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch {}
+};
+
+const backToTop = document.querySelector('.to-top');
+const roles = [...document.querySelectorAll('#experience article')];
+function updateTimeline() {
+  backToTop.hidden = scrollY < window.innerHeight * .8;
+  const line = window.innerHeight * .46;
+  const bounds = roles.map(role => role.getBoundingClientRect());
+  const current = bounds.findLastIndex(rect => rect.top + 17 <= line);
+  roles.forEach((role, i) => {
+    const rect = bounds[i];
+    const fraction = Math.min(1, Math.max(0, (line - rect.top - 17) / rect.height));
+    role.style.setProperty('--fill', (fraction * 100).toFixed(1) + '%');
+    role.classList.toggle('current', i === current && rect.bottom > 0);
+  });
+}
+window.addEventListener('scroll', updateTimeline, {passive:true});
+window.addEventListener('resize', updateTimeline);
+updateTimeline();
+
+const hoverPointer = matchMedia('(hover:hover) and (pointer:fine)');
+document.querySelectorAll('.sky, .cards article, .primary, .outline').forEach(element => {
+  const magnetic = element.matches('.primary,.outline');
+  element.addEventListener('pointermove', event => {
+    if (!hoverPointer.matches || reducedMotion.matches) return;
+    const rect = element.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    if (magnetic) {
+      element.style.translate = (x / rect.width - .5) * 8 + 'px ' + (y / rect.height - .5) * 6 + 'px';
+    } else {
+      element.style.setProperty('--x', x + 'px');
+      element.style.setProperty('--y', y + 'px');
+    }
+  });
+  element.addEventListener('pointerleave', () => {
+    for (const prop of ['--x','--y','translate']) element.style.removeProperty(prop);
+  });
+});
+
+// Project sharing
+const projects = [...document.querySelectorAll('.cards article')];
+const notice = document.querySelector('.notice');
+let noticeTimer;
+
+
+for (const card of projects) {
+  const button = document.createElement('button');
+  const title = card.querySelector('h3').textContent;
+  button.className = 'copy-link';
+  button.title = 'Copy project link';
+  button.setAttribute('aria-label', 'Copy link to ' + title);
+  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14l4-4M8 11l-3 3a4 4 0 0 0 6 6l3-3m-4-10 3-3a4 4 0 0 1 6 6l-3 3"/></svg>';
+  button.onclick = async () => {
+    const url = new URL(location.href);
+    url.hash = card.id;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      clearTimeout(noticeTimer);
+      notice.textContent = 'Project link copied';
+      noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2200);
+    } catch {
+      window.prompt('Copy project link', url.href);
+    }
+  };
+  card.append(button);
+}
