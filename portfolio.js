@@ -221,31 +221,3 @@ document.querySelectorAll('.sky, .cards article, .primary, .outline').forEach(el
     for (const prop of ['--x','--y','translate']) element.style.removeProperty(prop);
   });
 });
-
-// Project sharing
-const projects = [...document.querySelectorAll('.cards article')];
-const notice = document.querySelector('.notice');
-let noticeTimer;
-
-
-for (const card of projects) {
-  const button = document.createElement('button');
-  const title = card.querySelector('h3').textContent;
-  button.className = 'copy-link';
-  button.title = 'Copy project link';
-  button.setAttribute('aria-label', 'Copy link to ' + title);
-  button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14l4-4M8 11l-3 3a4 4 0 0 0 6 6l3-3m-4-10 3-3a4 4 0 0 1 6 6l-3 3"/></svg>';
-  button.onclick = async () => {
-    const url = new URL(location.href);
-    url.hash = card.id;
-    try {
-      await navigator.clipboard.writeText(url.href);
-      clearTimeout(noticeTimer);
-      notice.textContent = 'Project link copied';
-      noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2200);
-    } catch {
-      window.prompt('Copy project link', url.href);
-    }
-  };
-  card.append(button);
-}

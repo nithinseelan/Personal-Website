@@ -577,23 +577,12 @@ header.scrolled{box-shadow:0 5px 24px #0d3a680d}
   .competitions article:is(:hover,:focus-within) .placement svg{animation:salute .65s ease}
 }
 
-/* Project utilities */
-.copy-link{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--panel);color:var(--accent);border:1px solid var(--line);
-  padding:10px 16px;border-radius:26px;cursor:pointer;font:600 14px var(--type)
-}
-.copy-link:hover{background:#195bc1;color:white}
 .cards article{position:relative}
-.copy-link{position:absolute;right:12px;top:12px;width:36px;height:36px;padding:0;box-shadow:0 2px 10px #0c315029}
-.notice:not(:empty){
-  position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:8;
-  background:#102945;color:white;padding:10px 18px;border-radius:24px;white-space:nowrap
-}
+
 @media print{
   :root,:root[data-theme="dark"]{color-scheme:light;--ink:#111;--page:white;--panel:white;--body:#263344;--accent:#16528a;--tint:white}
   *,*::before,*::after{animation:none!important;transition:none!important;box-shadow:none!important;transform:none!important}
-  header,.progress,.actions,.album,.portrait-frame,.copy-link,.to-top,.notice,.banner,.repo,details,#copy-email,.intro:before,.sky:before,.sky:after,#experience article:before,#experience article:after,.c4c,.tools span,.tools svg,.placement svg{display:none!important}
+  header,.progress,.actions,.album,.portrait-frame,.to-top,.banner,.repo,details,#copy-email,.intro:before,.sky:before,.sky:after,#experience article:before,#experience article:after,.c4c,.tools span,.tools svg,.placement svg{display:none!important}
   body,.sky,.project-band,.footer,.competitions,.cards article{background:white!important}
   .sky,.hero,section[id],#contact,#awards{width:100%;margin:0;padding:8px 0;overflow:visible}
   .hero,.cards,.competitions,.academic,.leadership,.skill-groups,.channels{display:block!important}
